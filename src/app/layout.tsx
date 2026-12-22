@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: "%s | LegalAdvice"
   },
   description:
-    "Bangladesh-focused legal information, business registration guidance and legal service resources.",
+    "বাংলাদেশের আইন, ব্যবসা নিবন্ধন ও প্রয়োজনীয় অনুমোদন সম্পর্কে সহজবোধ্য প্রাথমিক তথ্য ও নির্দেশনা।",
   applicationName: "LegalAdvice"
 };
 
@@ -19,8 +19,9 @@ export default function RootLayout({
   return (
     <html lang="bn">
       <body>
+        <a className="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
         <SiteHeader />
-        <main>{children}</main>
+        <main id="main-content" tabIndex={-1}>{children}</main>
         <SiteFooter />
       </body>
     </html>
