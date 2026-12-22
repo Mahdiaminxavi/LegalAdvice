@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { notFound } from "next/navigation";
+import { ContactForm } from "@/components/contact-form";
 
 const pages = {
   "practice-areas": {
@@ -148,6 +149,7 @@ export default async function InformationPage({
           <Link href="/contact">প্রশ্ন বা সংশোধনী জানান <ArrowUpRight size={15} /></Link>
         </aside>
       </section>
+      {slug === "contact" && <section className="container section"><ContactForm /></section>}
     </>
   );
 }
