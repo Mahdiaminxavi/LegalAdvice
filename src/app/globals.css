@@ -393,3 +393,29 @@ body { color: #263744; background: #fff; font-size: 15px; }
   .task-link { grid-template-columns: 36px 1fr 16px; gap: 10px; }
   .task-icon { width: 35px; height: 35px; }
 }
+
+
+/* Accessible skip navigation and clearer keyboard interaction */
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 10px;
+  left: 10px;
+  transform: translateY(-160%);
+  padding: 10px 16px;
+  color: #fff;
+  background: #20384b;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .18);
+}
+.skip-link:focus { transform: translateY(0); }
+.nav-dropdown-trigger:focus-visible,
+.mobile-menu-button:focus-visible,
+.main-nav a:focus-visible {
+  outline: 3px solid #397b78;
+  outline-offset: 4px;
+}
+#main-content:focus { outline: none; }
+@media (max-width: 720px) {
+  .main-nav.is-open { max-height: calc(100dvh - 100px); overflow-y: auto; }
+}
