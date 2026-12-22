@@ -68,7 +68,6 @@ const menus = [
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
-  const [english, setEnglish] = useState(false);
 
   function closeMenus() {
     setMobileOpen(false);
@@ -80,9 +79,7 @@ export function SiteHeader() {
       <div className="utility-bar">
         <div className="container utility-inner">
           <span>বাংলাদেশের আইন ও ব্যবসায়িক তথ্যের স্বাধীন প্ল্যাটফর্ম</span>
-          <button className="language-toggle" onClick={() => setEnglish(!english)}>
-            {english ? "বাংলা" : "EN"}
-          </button>
+          <span className="language-label">বাংলা · EN</span>
         </div>
       </div>
 
