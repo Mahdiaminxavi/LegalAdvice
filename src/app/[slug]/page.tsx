@@ -97,7 +97,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const page = pages[slug as PageSlug];
+  const page = Object.hasOwn(pages, slug) ? pages[slug as PageSlug] : undefined;
   return { title: page?.title ?? "LegalAdvice" };
 }
 
@@ -107,7 +107,7 @@ export default async function InformationPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  if (!(slug in pages)) notFound();
+  if (!Object.hasOwn(pages, slug)) notFound();
   const page = pages[slug as PageSlug];
 
   return (
