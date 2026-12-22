@@ -109,6 +109,12 @@ export function SiteHeader() {
               key={menu.href}
               onMouseEnter={() => setActiveMenu(menu.href)}
               onMouseLeave={() => setActiveMenu(null)}
+              onFocus={() => setActiveMenu(menu.href)}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                  setActiveMenu(null);
+                }
+              }}
             >
               <button
                 className="nav-dropdown-trigger"
