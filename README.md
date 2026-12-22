@@ -40,3 +40,24 @@ The current categories and descriptions are starter content, not verified legal 
 - Development work is committed to the `development` branch.
 - `main` remains separate for review.
 - No deployment provider, production domain, production secret, or production workflow is configured or authorized by this starter.
+
+
+## Current implementation status
+
+This repository currently contains a frontend foundation and informational page templates. It is not yet a complete production legal-services platform.
+
+Not implemented yet:
+
+- Database, CMS or administrator dashboard
+- User accounts, authentication or role-based access
+- Working contact submission endpoint or email delivery
+- Functional Bangla/English language switch (the current header label is informational only)
+- Search across verified legislation, judgments or official notices
+- Live licence/registration workflows, fee calculations or application tracking
+- Automated legal-source updates and editorial review workflow
+
+The contact page is informational and does not submit messages. Menu topic links currently lead to their parent topic pages. Do not represent listed legal categories as verified legal advice or publish operational requirements without official-source and lawyer review.
+
+## Quality checks
+
+GitHub Actions runs ESLint and a Next.js production build on pushes to the development branch and pull requests targeting development or main. A committed npm lockfile is still required for fully reproducible dependency installation.
