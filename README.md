@@ -1,18 +1,16 @@
 # LegalAdvice
 
-An independent Bangladesh-focused legal information and services website.
+An independent, Bangladesh-focused legal information and guidance website.
 
-## Frontend stack
+## Frontend
 
-- Next.js 15 App Router
-- React 19
-- TypeScript
-- Responsive CSS design system
-- Lucide icons
-- Bangla-first interface
-- Responsive navigation with desktop mega menus and mobile navigation
+- Next.js 16 App Router
+- React 19 and TypeScript
+- Responsive, Bangla-first interface
+- Human-centred editorial layout and accessible navigation
+- Server-side contact API with optional Resend email delivery
 
-## Included pages
+## Included routes
 
 - Home
 - Legal practice areas
@@ -21,54 +19,59 @@ An independent Bangladesh-focused legal information and services website.
 - Legal knowledge resources
 - About
 - Contact
-- Privacy policy
+- Privacy information
 
 ## Local development
 
-1. Install Node.js 20.9 or newer.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env.local` if required.
-4. Run `npm run dev` and open http://localhost:3000.
-5. Run `npm run build` before considering deployment.
+Use Node.js 22 or newer.
 
-## Legal content policy
+```bash
+npm install
+npm run dev
+npm run lint
+npm run build
+```
 
-The current categories and descriptions are starter content, not verified legal guidance. Before publication, verify every statute, rule, licence requirement, fee, deadline, form, authority and procedure against current official Bangladesh sources and qualified legal professionals. The website is not a substitute for legal advice.
+## Contact form configuration
+
+The contact form API sends email through Resend. Configure these server-side environment variables in Vercel or your local environment:
+
+- `RESEND_API_KEY`: Resend API key. Keep it secret.
+- `CONTACT_TO_EMAIL`: destination inbox.
+- `CONTACT_FROM_EMAIL`: sender address verified with Resend.
+
+Do not commit credentials or expose them through `NEXT_PUBLIC_` variables. Until all three values are configured, the API intentionally returns a service-unavailable response. Test a real enquiry after configuring them.
+
+The API validates fields and includes a honeypot field. Add a Vercel Firewall/WAF rate limit before public launch to reduce automated abuse.
+
+## Legal content and editorial policy
+
+The current topic lists are starter taxonomy and general orientation, not verified legal guidance. Before publishing operational advice, verify every statute, amendment, rule, licence requirement, fee, deadline, form, authority and procedure against current official Bangladesh sources and qualified legal professionals. The website is not a substitute for legal advice.
+
+## Current scope and known limitations
+
+This repository is an independent frontend foundation, not yet a full legal-services platform.
+
+Not implemented:
+
+- Database, CMS or administrator dashboard
+- User accounts, authentication or role-based access
+- Functional Bangla/English language switching
+- Search across verified legislation, judgments or official notices
+- Dedicated detail pages for every menu topic
+- Live licence/registration workflows, fee calculations or application tracking
+- Automated legal-source updates and editorial review workflow
+
+The contact form UI and API route are implemented; email delivery requires the Resend environment variables above. Menu topic links currently lead to their parent topic pages. The privacy information page is starter content and must be reviewed against the site's final data practices before launch.
+
+## Quality checks
+
+GitHub Actions validates dependency security with `npm audit --audit-level=low`, runs ESLint, and builds the production Next.js application on pushes to `development` and pull requests targeting `development` or `main`.
+
+A committed npm lockfile is still recommended for deterministic installs. Review the generated Vercel build and configure environment variables before enabling production traffic.
 
 ## Branch and deployment safety
 
 - Development work is committed to the `development` branch.
 - `main` remains separate for review.
-- No deployment provider, production domain, production secret, or production workflow is configured or authorized by this starter.
-
-
-## Current implementation status
-
-This repository currently contains a frontend foundation and informational page templates. It is not yet a complete production legal-services platform.
-
-Not implemented yet:
-
-- Database, CMS or administrator dashboard
-- User accounts, authentication or role-based access
-- Working contact submission endpoint or email delivery (requires Resend environment variables)
-- Functional Bangla/English language switch (the current header label is informational only)
-- Search across verified legislation, judgments or official notices
-- Live licence/registration workflows, fee calculations or application tracking
-- Automated legal-source updates and editorial review workflow
-
-The contact page now has a validated enquiry form and a Resend-backed API route. Email delivery remains disabled until the required Resend credentials and verified sender are configured. Menu topic links currently lead to their parent topic pages. Do not represent listed legal categories as verified legal advice or publish operational requirements without official-source and lawyer review.
-
-## Quality checks
-
-GitHub Actions runs ESLint and a Next.js production build on pushes to the development branch and pull requests targeting development or main. A committed npm lockfile is still required for fully reproducible dependency installation.
-
-
-## Contact form configuration
-
-The contact form sends enquiries through Resend. Configure these server-side environment variables in your local environment or hosting provider:
-
-- `RESEND_API_KEY`: Resend API key (keep secret; never expose with a `NEXT_PUBLIC_` prefix).
-- `CONTACT_TO_EMAIL`: inbox that receives enquiries.
-- `CONTACT_FROM_EMAIL`: sender address verified with Resend.
-
-The API validates fields and includes a hidden honeypot field. Add an edge/WAF rate limit before public production use; in-memory limits are intentionally not presented as serverless-safe protection.
+- No production deployment, domain change, or production secret configuration is authorized by this repository workflow.
